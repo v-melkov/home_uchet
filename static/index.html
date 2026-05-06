@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📦 База Вещей</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <header>
+        <h1>🗃️ Учёт вещей</h1>
+        <input type="text" id="search" placeholder="🔍 Поиск по названию...">
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>➕ Добавить вещь</h2>
+            <form id="add-form">
+                <select id="room-select" required><option value="">Выберите помещение</option></select>
+                <select id="location-select"><option value="">Сначала выберите помещение</option></select>
+                <input type="text" id="item-name" placeholder="Название вещи" required>
+                <input type="number" id="item-qty" value="1" min="1" placeholder="Кол-во">
+                <select id="item-status">
+                    <option value="в наличии">в наличии</option>
+                    <option value="отдано">отдано</option>
+                </select>
+                <textarea id="item-comment" placeholder="Комментарий"></textarea>
+                <input type="file" id="item-photo" accept="image/*">
+                <button type="submit">💾 Сохранить</button>
+            </form>
+            <hr>
+
+            <h2>🏠 Добавить помещение</h2>
+            <form id="add-room-form">
+                <input type="text" id="new-room-name" placeholder="Название (Кухня, Прихожая...)" required>
+                <button type="submit">🚪 Добавить помещение</button>
+            </form>
+            <hr>
+
+            <h2>📦 Добавить место хранения</h2>
+            <form id="add-location-form">
+                <input type="text" id="new-loc-room-id" hidden>
+                <input type="text" id="new-loc-name" placeholder="Название (полка, коробка...)" required>
+                <input type="text" id="new-loc-type" placeholder="Тип (по желанию)">
+                <button type="submit">📍 Добавить место</button>
+            </form>
+        </section>
+
+        <section class="list">
+            <h2>📋 Список вещей</h2>
+            <div id="items-list"></div>
+        </section>
+    </main>
+    <script src="static/app.js"></script>
+<!-- 🖼️ Модальное окно для просмотра фото -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+    <img id="lightbox-img" src="" alt="Полный размер">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+</div>
+
+</body>
+</html>
